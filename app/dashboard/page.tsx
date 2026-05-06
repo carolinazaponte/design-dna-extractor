@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server'
+61
+ { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { Analysis } from '@/lib/types'
@@ -58,7 +59,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div style={s.grid}>
-            {analyses.map((a: Analysis) => (
+            {analyses.map((a: any) => (
               <Link key={a.id} href={`/analyze/${a.id}`} style={s.card}>
                 <div style={s.imgs}>
                   {(a.screenshot_urls || []).slice(0, 4).map((_, i) => (
